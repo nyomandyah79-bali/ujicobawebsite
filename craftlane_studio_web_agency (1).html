@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Craftlane Studio | Human Craft. Intelligent Delivery.</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Syne for Premium Editorial Tech Agency Look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Syne:wght@700;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Syne', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#070913',
+                            panel: '#0F132A',
+                            accent: '#8B5CF6', /* Violet */
+                            gold: '#FBBF24', /* Craft Gold */
+                            teal: '#14B8A6',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070913;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1F2937;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8B5CF6;
+        }
+        
+        /* Neon glow effects */
+        .neon-glow-violet {
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.15);
+        }
+        .neon-glow-gold {
+            box-shadow: 0 0 30px rgba(251, 191, 36, 0.1);
+        }
+        
+        /* Seamless slider styling */
+        .slider-handle::before, .slider-handle::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background-color: white;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+    </style>
+</head>
+<body class="bg-brand-dark text-slate-100 font-sans antialiased overflow-x-hidden selection:bg-brand-accent selection:text-white">
+
+    <!-- Ambient Animated Canvas Background -->
+    <div class="fixed inset-0 z-0 pointer-events-none opacity-40">
+        <canvas id="ambient-canvas" class="w-full h-full"></canvas>
+    </div>
+
+    <!-- Background Grid Lines -->
+    <div class="fixed inset-0 z-0 pointer-events-none opacity-[0.02] bg-[linear-gradient(to_right,#808080_1px,transparent_1px),linear-gradient(to_bottom,#808080_1px,transparent_1px)] bg-[size:4rem_4rem]"></div>
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-50 backdrop-blur-xl bg-brand-dark/80 border-b border-slate-800/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-accent to-brand-gold p-[2px] shadow-lg group-hover:scale-105 transition-transform">
+                    <div class="w-full h-full bg-brand-dark rounded-[10px] flex items-center justify-center">
+                        <span class="font-display text-transparent bg-clip-text bg-gradient-to-r from-brand-accent to-brand-gold text-lg font-extrabold">CS</span>
+                    </div>
+                </div>
+                <div>
+                    <span class="font-display tracking-wide text-xl font-extrabold text-white block">Craftlane</span>
+                    <span class="text-[10px] uppercase tracking-[0.25em] text-brand-gold block font-semibold -mt-1">Studio</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                <a href="#about" class="hover:text-brand-accent transition-colors">About Us</a>
+                <a href="#services" class="hover:text-brand-accent transition-colors">Services</a>
+                <a href="#showcase" class="hover:text-brand-accent transition-colors">Interactive Demo</a>
+                <a href="#workflow" class="hover:text-brand-accent transition-colors">Hybrid Method</a>
+                <a href="#calculator" class="hover:text-brand-accent transition-colors">Project Estimator</a>
+            </nav>
+
+            <!-- CTA Trigger -->
+            <div class="flex items-center gap-4">
+                <a href="#calculator" class="hidden sm:inline-flex items-center justify-center px-4 py-2 text-xs font-semibold text-brand-gold border border-brand-gold/30 rounded-full hover:bg-brand-gold/10 hover:border-brand-gold transition-all duration-300">
+                    <i class="fa-solid fa-calculator mr-2"></i> Plan Project
+                </a>
+                <button onclick="openContactModal()" class="px-5 py-2.5 bg-gradient-to-r from-brand-accent to-violet-700 hover:from-brand-accent hover:to-violet-600 text-white text-sm font-semibold rounded-xl shadow-lg hover:shadow-brand-accent/20 transition-all duration-300">
+                    Free Consultation
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative z-10 pt-16 pb-28 flex items-center min-h-[90vh]">
+        <div class="max-w-7xl mx-auto px-6 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- Hero Left: Content -->
+            <div class="lg:col-span-7 text-left space-y-8">
+                <!-- Tagline Pill -->
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-800/40 border border-slate-700/50 backdrop-blur-md">
+                    <span class="w-2 h-2 rounded-full bg-brand-gold animate-pulse"></span>
+                    <span class="text-xs font-semibold text-slate-300 tracking-wider uppercase">Human Craft. Intelligent Delivery.</span>
+                </div>
+
+                <!-- Main Premium Heading -->
+                <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-none">
+                    Elegance Crafted<br class="hidden sm:block">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-accent via-indigo-400 to-brand-gold">
+                        by Humans,
+                    </span> <br class="hidden sm:block">
+                    Driven by AI.
+                </h1>
+
+                <!-- Agency Description Adaptability -->
+                <p class="text-lg text-slate-400 max-w-xl font-normal leading-relaxed">
+                    Craftlane Studio is a creative production agency specializing in book layout, photo restoration, commercial video production, websites, ebooks, and audiobooks. We synthesize the precision of AI with premium human curation.
+                </p>
+
+                <!-- Interactive Hero CTA Controls -->
+                <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                    <button onclick="openContactModal()" class="px-8 py-4 bg-gradient-to-r from-brand-accent to-violet-700 text-white font-semibold rounded-2xl shadow-xl hover:shadow-brand-accent/30 hover:translate-y-[-2px] transition-all duration-300 flex items-center justify-center gap-3">
+                        <i class="fa-solid fa-paper-plane"></i> Discuss Your Project
+                    </button>
+                    <a href="#showcase" class="px-8 py-4 bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 text-slate-300 font-semibold rounded-2xl text-center hover:translate-y-[-2px] transition-all duration-300 flex items-center justify-center gap-2">
+                        <span>Explore Demos</span>
+                        <i class="fa-solid fa-arrow-down text-sm"></i>
+                    </a>
+                </div>
+
+                <!-- Trusted/Feature highlight indicators -->
+                <div class="grid grid-cols-3 gap-6 pt-8 border-t border-slate-900">
+                    <div>
+                        <span class="block text-2xl font-bold font-display text-white">100%</span>
+                        <span class="block text-xs text-slate-500 uppercase tracking-widest mt-1">Layout Accuracy</span>
+                    </div>
+                    <div>
+                        <span class="block text-2xl font-bold font-display text-brand-gold">AI + Human</span>
+                        <span class="block text-xs text-slate-500 uppercase tracking-widest mt-1">Hybrid Synergy</span>
+                    </div>
+                    <div>
+                        <span class="block text-2xl font-bold font-display text-white">Global</span>
+                        <span class="block text-xs text-slate-500 uppercase tracking-widest mt-1">Quality Standards</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Right: Interactive Dashboard Widget Preview -->
+            <div class="lg:col-span-5 relative">
+                <div class="absolute -inset-1 rounded-3xl bg-gradient-to-r from-brand-accent/30 to-brand-gold/20 blur-2xl opacity-70"></div>
+                
+                <!-- Main Mockup Container -->
+                <div class="relative bg-brand-panel/90 border border-slate-800 rounded-3xl p-6 shadow-2xl overflow-hidden backdrop-blur-xl">
+                    <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-800/80">
+                        <div class="flex gap-1.5">
+                            <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
+                            <span class="w-3 h-3 rounded-full bg-yellow-500/80"></span>
+                            <span class="w-3 h-3 rounded-full bg-green-500/80"></span>
+                        </div>
+                        <span class="text-xs text-slate-500 font-mono">craftlane-pipeline.config</span>
+                        <span class="text-xs px-2.5 py-1 bg-brand-accent/20 text-brand-accent rounded-full font-semibold">Active Engine</span>
+                    </div>
+
+                    <!-- Interactive Elements showing Craftlane Hybrid Core Value -->
+                    <div class="space-y-4">
+                        <div class="p-4 bg-slate-950/60 rounded-2xl border border-slate-900 flex items-center justify-between gap-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-400">
+                                    <i class="fa-solid fa-robot"></i>
+                                </div>
+                                <div>
+                                    <span class="block text-xs font-semibold text-slate-400">AI Intelligent Draft</span>
+                                    <span class="block text-xs text-slate-600">High-speed layout & draft generation</span>
+                                </div>
+                            </div>
+                            <span class="text-xs font-mono text-brand-teal">98.5% Speedup</span>
+                        </div>
+
+                        <!-- Direction Line -->
+                        <div class="flex justify-center -my-2">
+                            <div class="w-[2px] h-6 bg-gradient-to-b from-brand-accent to-brand-gold"></div>
+                        </div>
+
+                        <div class="p-4 bg-slate-950/60 rounded-2xl border border-slate-900 flex items-center justify-between gap-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-400">
+                                    <i class="fa-solid fa-signature"></i>
+                                </div>
+                                <div>
+                                    <span class="block text-xs font-semibold text-slate-400">Human Polish & Judgment</span>
+                                    <span class="block text-xs text-slate-600">Taste, artistic curation, & typography</span>
+                                </div>
+                            </div>
+                            <span class="text-xs font-mono text-brand-gold">Premium</span>
+                        </div>
+
+                        <!-- Progress Bar simulation -->
+                        <div class="pt-2">
+                            <div class="flex justify-between text-xs text-slate-400 mb-1.5">
+                                <span>Production Readiness Status</span>
+                                <span class="font-mono text-brand-gold" id="completion-pct">100%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-950 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-brand-accent to-brand-gold rounded-full w-full" id="hero-progress-bar"></div>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Simulator Toggle -->
+                        <div class="p-3 bg-slate-950 rounded-xl flex items-center justify-between">
+                            <span class="text-xs text-slate-400 font-medium">Select Target Output:</span>
+                            <div class="flex gap-1" id="hero-output-toggle">
+                                <button onclick="setHeroMode('book', '100%')" class="px-2.5 py-1 text-[10px] rounded bg-brand-accent text-white font-semibold transition-all">Book</button>
+                                <button onclick="setHeroMode('video', '98%')" class="px-2.5 py-1 text-[10px] rounded hover:bg-slate-800 text-slate-400 transition-all">Video</button>
+                                <button onclick="setHeroMode('web', '100%')" class="px-2.5 py-1 text-[10px] rounded hover:bg-slate-800 text-slate-400 transition-all">Web</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="relative z-10 py-24 border-t border-slate-900 bg-brand-dark/50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+                
+                <!-- Left: Aesthetic Graphic -->
+                <div class="lg:col-span-5 order-2 lg:order-1">
+                    <div class="relative bg-gradient-to-b from-slate-900 to-slate-950 p-8 rounded-3xl border border-slate-800/60 shadow-xl overflow-hidden">
+                        <div class="absolute -top-12 -right-12 w-40 h-40 rounded-full bg-brand-accent/20 blur-3xl"></div>
+                        <h4 class="font-serif italic text-3xl text-brand-gold mb-6">"Precision powered by machines is worthless without the depth of human taste."</h4>
+                        
+                        <div class="space-y-4 text-sm text-slate-400">
+                            <p class="leading-relaxed">
+                                We view technology not as a substitute for creative talent, but as an accelerator. By automating tedious technical phases using AI-assisted pipelines, our experienced professionals gain the freedom to polish aesthetics, refine composition, and curate elite sensory impact.
+                            </p>
+                            <p class="leading-relaxed">
+                                Our clients value us for our seamless hybrid execution, elegant results, and transparent communication throughout every stage of development.
+                            </p>
+                        </div>
+
+                        <div class="mt-8 flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-brand-accent to-purple-500 flex items-center justify-center font-bold text-white shadow-lg">CS</div>
+                            <div>
+                                <h5 class="text-sm font-bold text-white">Creative Curation Board</h5>
+                                <p class="text-xs text-slate-500">Craftlane Studio Executive Team</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Content -->
+                <div class="lg:col-span-7 order-1 lg:order-2 space-y-6">
+                    <span class="text-xs font-bold tracking-widest text-brand-accent uppercase block">Our Creative Philosophy</span>
+                    <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-white leading-tight">
+                        Synthesizing Classical Craftsmanship with AI Workflows.
+                    </h2>
+                    <p class="text-slate-400 text-base leading-relaxed">
+                        At <strong>Craftlane Studio</strong>, we don't just produce content; we elevate raw assets into premium, high-fidelity experiences designed for a global market. From rough manuscripts to beautifully styled physical books, and from distressed historical photos to crisp digital visuals, we bridge your vision with absolute execution.
+                    </p>
+
+                    <!-- Features bullets with premium icon treatment -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6">
+                        <div class="flex gap-4 items-start">
+                            <div class="w-10 h-10 rounded-xl bg-brand-accent/10 border border-brand-accent/20 flex items-center justify-center text-brand-accent shrink-0">
+                                <i class="fa-solid fa-hourglass-half"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-white">Efficient Execution</h4>
+                                <p class="text-xs text-slate-400 mt-1">Accelerate draft phases by up to 60% utilizing structured, curated generative pipelines.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4 items-start">
+                            <div class="w-10 h-10 rounded-xl bg-brand-gold/10 border border-brand-gold/20 flex items-center justify-center text-brand-gold shrink-0">
+                                <i class="fa-solid fa-feather-pointed"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-white">Elegant Results</h4>
+                                <p class="text-xs text-slate-400 mt-1">Every project is polished directly by senior designers, typography experts, and sound engineers.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4 items-start">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 shrink-0">
+                                <i class="fa-solid fa-comments"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-white">Open Communication</h4>
+                                <p class="text-xs text-slate-400 mt-1">Engage with a dedicated Project Manager in structured review phases without unexpected roadblocks.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4 items-start">
+                            <div class="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 shrink-0">
+                                <i class="fa-solid fa-globe"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-white">Global Target Standards</h4>
+                                <p class="text-xs text-slate-400 mt-1">Outputs strictly adhere to international publishing standards (EPUB, high-fidelity audio, accessible web).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="relative z-10 py-24 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-6">
+            
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-20">
+                <span class="text-xs font-bold tracking-widest text-brand-gold uppercase block">Our Specializations</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-white">Premium Creative Production</h2>
+                <p class="text-slate-400 text-sm sm:text-base">
+                    We offer a comprehensive production suite spanning digital and print design, cinematic video editing, custom web architecture, and professional audio publishing.
+                </p>
+            </div>
+
+            <!-- Grid container -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Service 1: Book Layout -->
+                <div class="group relative bg-brand-panel/40 border border-slate-800/80 hover:border-brand-accent/40 rounded-3xl p-8 hover:translate-y-[-4px] transition-all duration-300 backdrop-blur-md">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-brand-accent/5 to-transparent rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="w-12 h-12 rounded-2xl bg-brand-accent/10 flex items-center justify-center text-brand-accent text-xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white mb-3">Book Layout & Formatting</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                        Premium interior design optimized for both print and digital mediums. We govern strict typographic rules, balanced grid alignments, and absolute readability.
+                    </p>
+                    <ul class="text-xs text-slate-500 space-y-2 border-t border-slate-900/80 pt-4">
+                        <li><i class="fa-solid fa-check text-brand-accent mr-2"></i> Custom Grid & Editorial Margins</li>
+                        <li><i class="fa-solid fa-check text-brand-accent mr-2"></i> Novels, Memoirs, & Art Catalogs</li>
+                        <li><i class="fa-solid fa-check text-brand-accent mr-2"></i> Print-Ready Exports (CMYK & Bleed)</li>
+                    </ul>
+                </div>
+
+                <!-- Service 2: Photo Restoration -->
+                <div class="group relative bg-brand-panel/40 border border-slate-800/80 hover:border-brand-gold/40 rounded-3xl p-8 hover:translate-y-[-4px] transition-all duration-300 backdrop-blur-md">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-brand-gold/5 to-transparent rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="w-12 h-12 rounded-2xl bg-brand-gold/10 flex items-center justify-center text-brand-gold text-xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white mb-3">Photo Restoration & Colorization</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                        Reclaiming historical archives and vintage photographs. Combining AI-driven micro-repair algorithms with meticulous hand-painted color restoration from master artists.
+                    </p>
+                    <ul class="text-xs text-slate-500 space-y-2 border-t border-slate-900/80 pt-4">
+                        <li><i class="fa-solid fa-check text-brand-gold mr-2"></i> Tear, Crack, & Mold Remediation</li>
+                        <li><i class="fa-solid fa-check text-brand-gold mr-2"></i> Natural Skin Tone & Fabric Painting</li>
+                        <li><i class="fa-solid fa-check text-brand-gold mr-2"></i> Extreme Upscaling for Ultra-Large Prints</li>
+                    </ul>
+                </div>
+
+                <!-- Service 3: Commercial Video -->
+                <div class="group relative bg-brand-panel/40 border border-slate-800/80 hover:border-brand-accent/40 rounded-3xl p-8 hover:translate-y-[-4px] transition-all duration-300 backdrop-blur-md">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-brand-accent/5 to-transparent rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="w-12 h-12 rounded-2xl bg-brand-accent/10 flex items-center justify-center text-brand-accent text-xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-clapperboard"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white mb-3">Commercial Video Production</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                        High-impact promotional media, social ads, and cinematic brand statements. Crafted to captivate modern audiences using fast-paced narratives and clean editing.
+                    </p>
+                    <ul class="text-xs text-slate-500 space-y-2 border-t border-slate-900/80 pt-4">
+                        <li><i class="fa-solid fa-check text-brand-accent mr-2"></i> Professional Scriptwriting & Storyboards</li>
+                        <li><i class="fa-solid fa-check text-brand-accent mr-2"></i> Dynamic Pacing & Color Grading</li>
+                        <li><i class="fa-solid fa-check text-brand-accent mr-2"></i> Bespoke Motion Graphics & Sound Design</li>
+                    </ul>
+                </div>
+
+                <!-- Service 4: Premium Websites -->
+                <div class="group relative bg-brand-panel/40 border border-slate-800/80 hover:border-brand-teal/40 rounded-3xl p-8 hover:translate-y-[-4px] transition-all duration-300 backdrop-blur-md">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-brand-teal/5 to-transparent rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="w-12 h-12 rounded-2xl bg-brand-teal/10 flex items-center justify-center text-brand-teal text-xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white mb-3">Interactive Web Development</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                        Bespoke, rapid-loading interactive websites tailored to showcase creative agencies, luxury portfolios, and corporate systems with fluid transitions.
+                    </p>
+                    <ul class="text-xs text-slate-500 space-y-2 border-t border-slate-900/80 pt-4">
+                        <li><i class="fa-solid fa-check text-brand-teal mr-2"></i> Modern UX/UI Concept Design</li>
+                        <li><i class="fa-solid fa-check text-brand-teal mr-2"></i> Optimized Performance & SEO-Ready Setup</li>
+                        <li><i class="fa-solid fa-check text-brand-teal mr-2"></i> Fully Responsive across Desktop & Mobile</li>
+                    </ul>
+                </div>
+
+                <!-- Service 5: Ebooks -->
+                <div class="group relative bg-brand-panel/40 border border-slate-800/80 hover:border-brand-accent/40 rounded-3xl p-8 hover:translate-y-[-4px] transition-all duration-300 backdrop-blur-md">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-brand-accent/5 to-transparent rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="w-12 h-12 rounded-2xl bg-brand-accent/10 flex items-center justify-center text-brand-accent text-xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-tablet-screen-button"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white mb-3">Ebooks & Digital Publishing</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                        Refining manuscripts into global-standard digital formats (EPUB, Interactive PDF) prepped and compliant for Google Play, Apple Books, and Kindle markets.
+                    </p>
+                    <ul class="text-xs text-slate-500 space-y-2 border-t border-slate-900/80 pt-4">
+                        <li><i class="fa-solid fa-check text-brand-accent mr-2"></i> International EPUB Reflowable Formats</li>
+                        <li><i class="fa-solid fa-check text-brand-accent mr-2"></i> Complex Fixed-Layout Adaptations</li>
+                        <li><i class="fa-solid fa-check text-brand-accent mr-2"></i> Integrated Rich Digital Media Controls</li>
+                    </ul>
+                </div>
+
+                <!-- Service 6: Audiobooks -->
+                <div class="group relative bg-brand-panel/40 border border-slate-800/80 hover:border-brand-gold/40 rounded-3xl p-8 hover:translate-y-[-4px] transition-all duration-300 backdrop-blur-md">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-brand-gold/5 to-transparent rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="w-12 h-12 rounded-2xl bg-brand-gold/10 flex items-center justify-center text-brand-gold text-xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-microphone-lines"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white mb-3">Audiobook Production</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                        Converting written prose into immersive audio. We employ professional voice actors or ethically licensed, natural AI voice cloning paired with rich atmospheric audio mixing.
+                    </p>
+                    <ul class="text-xs text-slate-500 space-y-2 border-t border-slate-900/80 pt-4">
+                        <li><i class="fa-solid fa-check text-brand-gold mr-2"></i> Multi-Track Noise Gates & Studio Polish</li>
+                        <li><i class="fa-solid fa-check text-brand-gold mr-2"></i> Custom Soundscapes & Ambient Scores</li>
+                        <li><i class="fa-solid fa-check text-brand-gold mr-2"></i> ACX/Audible Compliance Certifications</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Showcase Section -->
+    <section id="showcase" class="relative z-10 py-24 border-t border-slate-900 bg-brand-panel/10">
+        <div class="max-w-7xl mx-auto px-6">
+            
+            <!-- Header inside section -->
+            <div class="max-w-3xl mx-auto text-center space-y-4 mb-16">
+                <span class="text-xs font-bold tracking-widest text-brand-accent uppercase block">Slide & Customize</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-white">Interactive Showcase</h2>
+                <p class="text-slate-400 text-sm">
+                    Interact with our live digital demonstration modules below to witness the level of detail we deliver.
+                </p>
+            </div>
+
+            <!-- Showcase Grid: Photo Slider on Left, Interactive Book Typographer on Right -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
+                
+                <!-- Left Column: Photo Restoration Slider -->
+                <div class="lg:col-span-6 bg-brand-dark/80 border border-slate-800 rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="px-2.5 py-1 text-xs font-bold rounded bg-amber-500/10 text-brand-gold">Restoration Demo</span>
+                            <span class="text-xs text-slate-500 font-mono">interactive_slider.js</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-3">Before & After Restoration</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed mb-6">
+                            Drag the white handle in the center of the canvas to compare our restoration craftsmanship. We analyze dust clusters, heal micro-fractures, balance historical sepia states, and upscale to natural 4K resolution.
+                        </p>
+                    </div>
+
+                    <!-- The Actual Visual Comparison Slider Frame -->
+                    <div id="slider-container" class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden select-none cursor-ew-resize border border-slate-800/80">
+                        
+                        <!-- Before Image (Old, Damaged, Sepia, Scratched Graphic represented via SVG/CSS) -->
+                        <div class="absolute inset-0 bg-[#3d2b1f] flex flex-col items-center justify-center p-6 text-center">
+                            <!-- SVG of Old Photo simulation -->
+                            <div class="w-24 h-24 mb-3 opacity-60 filter sepia(0.8) contrast-125">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="text-amber-100">
+                                    <path fill-rule="evenodd" d="M1.5 6a2.25 2.25 0 012.25-2.25h16.5A2.25 2.25 0 0122.5 6v12a2.25 2.25 0 01-2.25 2.25H3.75A2.25 2.25 0 011.5 18V6zM3 18V6h18v12H3zm14.55-9.45a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM4.5 16.5h15L14.7 9.8a1.5 1.5 0 00-2.4 0l-3.3 4.4-1.35-1.8a1.5 1.5 0 00-2.4 0L4.5 16.5z" clip-rule="evenodd" />
+                                </svg>
+                            </div>
+                            <!-- Artificial Scratches and Dust -->
+                            <div class="absolute inset-0 pointer-events-none opacity-40 mix-blend-color-burn bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(0,0,0,0.5)_100%)]"></div>
+                            <div class="absolute top-1/4 left-1/12 w-3/4 h-[1px] bg-slate-300 opacity-50 rotate-3"></div>
+                            <div class="absolute top-2/3 left-1/4 w-1/2 h-[1.5px] bg-slate-200 opacity-60 -rotate-6"></div>
+                            
+                            <span class="font-display font-extrabold text-2xl tracking-widest text-[#F2D7B4]/50">VINTAGE 1926</span>
+                            <span class="text-[10px] text-amber-200/40 uppercase tracking-widest mt-1">High Degradation & Scratches</span>
+                        </div>
+
+                        <!-- After Image (Fully Restored, Colored, Crystal Clear represented via CSS on top) -->
+                        <div id="restored-layer" class="absolute inset-y-0 left-0 right-0 bg-gradient-to-br from-indigo-950 to-slate-900 flex flex-col items-center justify-center p-6 text-center overflow-hidden" style="width: 50%;">
+                            <!-- Ensure absolute positioning and exact width lock for smooth masking -->
+                            <div class="absolute inset-0 w-full h-full bg-gradient-to-br from-[#1E1B4B] to-[#0F172A] flex flex-col items-center justify-center p-6 text-center shrink-0">
+                                <div class="w-24 h-24 mb-3 text-cyan-400 drop-shadow-[0_0_12px_rgba(34,211,238,0.4)]">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                        <path fill-rule="evenodd" d="M1.5 6a2.25 2.25 0 012.25-2.25h16.5A2.25 2.25 0 0122.5 6v12a2.25 2.25 0 01-2.25 2.25H3.75A2.25 2.25 0 011.5 18V6zM3 18V6h18v12H3zm14.55-9.45a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM4.5 16.5h15L14.7 9.8a1.5 1.5 0 00-2.4 0l-3.3 4.4-1.35-1.8a1.5 1.5 0 00-2.4 0L4.5 16.5z" clip-rule="evenodd" />
+                                    </svg>
+                                </div>
+                                <span class="font-display font-extrabold text-2xl tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-brand-gold to-yellow-100">ACCURATE RESTORATION</span>
+                                <span class="text-[10px] text-teal-300 font-mono tracking-widest mt-1">4K UHD + Elegant Artistic Colorization</span>
+                            </div>
+                        </div>
+
+                        <!-- Labels Overlay -->
+                        <div class="absolute left-4 bottom-4 bg-brand-dark/80 backdrop-blur border border-slate-700/50 px-3 py-1 text-[10px] uppercase font-bold text-amber-200">Before</div>
+                        <div class="absolute right-4 bottom-4 bg-brand-accent/90 backdrop-blur px-3 py-1 text-[10px] uppercase font-bold text-white">After</div>
+
+                        <!-- Drag Control Bar Indicator -->
+                        <div id="slider-bar" class="absolute inset-y-0 left-1/2 w-[2px] bg-white cursor-ew-resize" style="left: 50%;">
+                            <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white text-slate-900 border-2 border-brand-accent flex items-center justify-center shadow-2xl font-bold text-xs">
+                                <i class="fa-solid fa-arrows-left-right"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Typographer Layout Engine -->
+                <div class="lg:col-span-6 bg-brand-dark/80 border border-slate-800 rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="px-2.5 py-1 text-xs font-bold rounded bg-purple-500/10 text-brand-accent">Layout Engine</span>
+                            <span class="text-xs text-slate-500 font-mono">margin_sim.py</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-3">Layout & Typography Previewer</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed mb-6">
+                            Dynamically switch the visual design patterns of your book layout. Witness our strict compliance to balanced margins, typographic hierarchy, and elegant leading.
+                        </p>
+                    </div>
+
+                    <!-- Book Page Mockup Frame -->
+                    <div id="book-page-preview" class="bg-[#FAF9F5] text-[#1C1917] p-8 rounded-2xl shadow-inner flex flex-col justify-between aspect-[4/3] border border-stone-300/60 font-serif transition-all duration-300">
+                        <div class="flex justify-between items-center text-[10px] uppercase tracking-widest text-stone-500 font-sans border-b border-stone-200 pb-2 mb-2">
+                            <span>Craftlane Studio Production</span>
+                            <span>Chapter I</span>
+                        </div>
+
+                        <div class="flex-1 overflow-hidden">
+                            <h4 id="preview-heading" class="text-xl font-bold font-serif mb-2 transition-all duration-300">Section One: The First Horizon</h4>
+                            <p id="preview-paragraph" class="text-xs leading-relaxed text-stone-700 font-serif text-justify transition-all duration-300">
+                                Often, the deepest hurdle of any historic journey is not pinpointing the ultimate milestone, but rather organizing the structural willpower to embark on the initial mile. Synthesizing classical publishing methods with generative machine power guarantees timeless, refined results.
+                            </p>
+                        </div>
+
+                        <div class="flex justify-between items-center text-[10px] text-stone-400 font-sans mt-4 border-t border-stone-100 pt-2">
+                            <span>Classical Book Arts</span>
+                            <span class="font-bold">Page 17</span>
+                        </div>
+                    </div>
+
+                    <!-- Book Typography Customizer Panel -->
+                    <div class="mt-6 pt-4 border-t border-slate-900 space-y-4">
+                        <div class="flex flex-wrap gap-2 items-center justify-between">
+                            <span class="text-xs text-slate-400 font-medium">Switch Layout Architecture:</span>
+                            <div class="flex flex-wrap gap-1">
+                                <button onclick="changeBookLayout('classic')" class="px-3 py-1.5 text-xs rounded-lg bg-brand-accent text-white font-medium" id="btn-layout-classic">Classic Novel</button>
+                                <button onclick="changeBookLayout('modern')" class="px-3 py-1.5 text-xs rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium" id="btn-layout-modern">Modern Tech</button>
+                                <button onclick="changeBookLayout('editorial')" class="px-3 py-1.5 text-xs rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium" id="btn-layout-editorial">Art Editorial</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Hybrid Workflow Section -->
+    <section id="workflow" class="relative z-10 py-24 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-6">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Column: Copy & Narrative -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-xs font-bold tracking-widest text-brand-gold uppercase block">How We Work</span>
+                    <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-white leading-tight">
+                        Our Collaborative Hybrid Workflow
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+                        We dissolve the traditional delay between digital draft execution and professional manual finishing. Click each stage to see how AI speeds up development and how human masters perfect the output.
+                    </p>
+
+                    <div class="p-4 bg-brand-panel/40 border border-slate-800 rounded-2xl flex items-start gap-3">
+                        <span class="text-xl text-brand-gold shrink-0"><i class="fa-solid fa-circle-info"></i></span>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            Every single project is managed by a dedicated Product Strategist who oversees the timeline and guarantees client alignment at key validation checkpoints.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Clickable Timeline Steps -->
+                <div class="lg:col-span-7 space-y-4">
+                    
+                    <!-- Step 1 Card -->
+                    <div id="step-1" onclick="activateWorkflowStep(1)" class="group cursor-pointer bg-brand-panel/80 border border-brand-accent/40 rounded-2xl p-5 transition-all duration-300 relative overflow-hidden">
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-lg bg-brand-accent text-white flex items-center justify-center font-bold text-sm shrink-0">1</div>
+                            <div class="space-y-1">
+                                <h4 class="text-sm font-bold text-white flex items-center gap-2">
+                                    <span>Creative Alignment & Vision Brief</span>
+                                    <span class="text-[10px] px-2 py-0.5 bg-slate-900 text-slate-400 rounded-full font-normal">Collaborative Sesi</span>
+                                </h4>
+                                <p class="text-xs text-slate-400">Our team syncs with your project parameters, mapping stylistic preferences, publication boundaries, and delivery goals.</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-900/80 flex justify-between items-center text-[10px]" id="step-details-1">
+                            <span class="text-brand-gold"><i class="fa-solid fa-user-friends mr-1"></i> Human Touch: Deconstruct brand values & target market</span>
+                            <span class="text-indigo-400"><i class="fa-solid fa-robot mr-1"></i> AI Power: Automatic transcription & outline generation</span>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 Card -->
+                    <div id="step-2" onclick="activateWorkflowStep(2)" class="group cursor-pointer bg-slate-900/30 border border-slate-800/80 rounded-2xl p-5 hover:border-slate-700 transition-all duration-300 relative overflow-hidden">
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-lg bg-slate-800 text-slate-400 flex items-center justify-center font-bold text-sm shrink-0" id="step-num-2">2</div>
+                            <div class="space-y-1">
+                                <h4 class="text-sm font-bold text-white flex items-center gap-2">
+                                    <span>Intelligent Draft Synthesis</span>
+                                    <span class="text-[10px] px-2 py-0.5 bg-brand-accent/10 text-brand-accent rounded-full font-normal">High Velocity</span>
+                                </h4>
+                                <p class="text-xs text-slate-400">AI-driven tooling processes the raw data, delivering instant scratch tracks, structural grid drafts, or base color layers in seconds.</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-900/80 flex justify-between items-center text-[10px] hidden" id="step-details-2">
+                            <span class="text-brand-gold"><i class="fa-solid fa-user-friends mr-1"></i> Human Touch: Director-set initial prompt weights & limits</span>
+                            <span class="text-indigo-400"><i class="fa-solid fa-robot mr-1"></i> AI Power: Rapid-rendering grids & sound-clearing gates</span>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 Card -->
+                    <div id="step-3" onclick="activateWorkflowStep(3)" class="group cursor-pointer bg-slate-900/30 border border-slate-800/80 rounded-2xl p-5 hover:border-slate-700 transition-all duration-300 relative overflow-hidden">
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-lg bg-slate-800 text-slate-400 flex items-center justify-center font-bold text-sm shrink-0" id="step-num-3">3</div>
+                            <div class="space-y-1">
+                                <h4 class="text-sm font-bold text-white flex items-center gap-2">
+                                    <span>Human Polish & Fine-Tuning</span>
+                                    <span class="text-[10px] px-2 py-0.5 bg-brand-gold/10 text-brand-gold rounded-full font-normal">Sovereign Craft</span>
+                                </h4>
+                                <p class="text-xs text-slate-400">Our master designers adjust font pacing, restore pixel-by-pixel skin tones, and manually voice act emotional passages. Taste reigns supreme.</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-900/80 flex justify-between items-center text-[10px] hidden" id="step-details-3">
+                            <span class="text-brand-gold"><i class="fa-solid fa-user-friends mr-1"></i> Human Touch: Expert typographic, color, and voice curation</span>
+                            <span class="text-indigo-400"><i class="fa-solid fa-robot mr-1"></i> AI Power: Multi-version file compilation & automated backups</span>
+                        </div>
+                    </div>
+
+                    <!-- Step 4 Card -->
+                    <div id="step-4" onclick="activateWorkflowStep(4)" class="group cursor-pointer bg-slate-900/30 border border-slate-800/80 rounded-2xl p-5 hover:border-slate-700 transition-all duration-300 relative overflow-hidden">
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-lg bg-slate-800 text-slate-400 flex items-center justify-center font-bold text-sm shrink-0" id="step-num-4">4</div>
+                            <div class="space-y-1">
+                                <h4 class="text-sm font-bold text-white flex items-center gap-2">
+                                    <span>Global Compliant Delivery</span>
+                                    <span class="text-[10px] px-2 py-0.5 bg-emerald-500/10 text-emerald-400 rounded-full font-normal">Master Files</span>
+                                </h4>
+                                <p class="text-xs text-slate-400">We pack and deliver your project in high-resolution master formats optimized for commercial publishing channels worldwide.</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-900/80 flex justify-between items-center text-[10px] hidden" id="step-details-4">
+                            <span class="text-brand-gold"><i class="fa-solid fa-user-friends mr-1"></i> Human Touch: Rigid visual & sonic quality assurance check</span>
+                            <span class="text-indigo-400"><i class="fa-solid fa-robot mr-1"></i> AI Power: Syntax validation & device layout simulation</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Estimator Section -->
+    <section id="calculator" class="relative z-10 py-24 border-t border-slate-900 bg-slate-950/40">
+        <div class="max-w-7xl mx-auto px-6">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Content: Estimator Panel -->
+                <div class="lg:col-span-7 bg-brand-panel/80 border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl space-y-6">
+                    <div>
+                        <span class="text-xs font-bold tracking-widest text-brand-gold uppercase block mb-1">Outline Your Project</span>
+                        <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">Project Planner & Cost Estimator</h3>
+                        <p class="text-slate-400 text-xs mt-1">Configure your creative requirements below to dynamically calculate estimated timelines and resource mapping.</p>
+                    </div>
+
+                    <!-- Step Slider Fields -->
+                    <div class="space-y-6 pt-4 border-t border-slate-900">
+                        
+                        <!-- Service Type Selector -->
+                        <div class="space-y-2">
+                            <label class="text-xs font-semibold text-slate-300 uppercase tracking-wider block">1. Select Core Service Category</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                                <button onclick="selectEstimatorService('book', 3)" class="px-3 py-2.5 rounded-xl border border-brand-accent bg-brand-accent/20 text-white font-medium text-xs text-center transition-all" id="calc-service-book">
+                                    Book Layout
+                                </button>
+                                <button onclick="selectEstimatorService('video', 8)" class="px-3 py-2.5 rounded-xl border border-slate-800 bg-slate-900/50 hover:border-slate-700 text-slate-400 font-medium text-xs text-center transition-all" id="calc-service-video">
+                                    Video Production
+                                </button>
+                                <button onclick="selectEstimatorService('web', 150)" class="px-3 py-2.5 rounded-xl border border-slate-800 bg-slate-900/50 hover:border-slate-700 text-slate-400 font-medium text-xs text-center transition-all" id="calc-service-web">
+                                    Interactive Web
+                                </button>
+                                <button onclick="selectEstimatorService('restoration', 5)" class="px-3 py-2.5 rounded-xl border border-slate-800 bg-slate-900/50 hover:border-slate-700 text-slate-400 font-medium text-xs text-center transition-all" id="calc-service-restoration">
+                                    Restoration
+                                </button>
+                                <button onclick="selectEstimatorService('ebook', 2)" class="px-3 py-2.5 rounded-xl border border-slate-800 bg-slate-900/50 hover:border-slate-700 text-slate-400 font-medium text-xs text-center transition-all" id="calc-service-ebook">
+                                    Ebooks EPUB
+                                </button>
+                                <button onclick="selectEstimatorService('audiobook', 60)" class="px-3 py-2.5 rounded-xl border border-slate-800 bg-slate-900/50 hover:border-slate-700 text-slate-400 font-medium text-xs text-center transition-all" id="calc-service-audiobook">
+                                    Audiobook
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Quantity Slider (Dynamic Text depending on Service chosen) -->
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center text-xs text-slate-300">
+                                <span class="font-semibold uppercase tracking-wider" id="slider-quantity-label">2. Page Scale</span>
+                                <span class="font-mono text-brand-gold bg-brand-gold/10 px-2 py-0.5 rounded" id="calc-qty-display">120 Pages</span>
+                            </div>
+                            <input type="range" min="1" max="500" value="120" class="w-full accent-brand-gold h-1.5 bg-slate-900 rounded-lg cursor-pointer" id="calc-qty-slider" oninput="updateCalculatorEstimate()">
+                            <div class="flex justify-between text-[10px] text-slate-600 font-mono">
+                                <span id="calc-min-val">1 Page</span>
+                                <span id="calc-max-val" class="font-bold">500 Pages</span>
+                            </div>
+                        </div>
+
+                        <!-- Addon Toggle Options -->
+                        <div class="space-y-2">
+                            <label class="text-xs font-semibold text-slate-300 uppercase tracking-wider block">3. Project Add-ons (Optional)</label>
+                            <div class="space-y-2">
+                                <label class="flex items-center justify-between p-3 bg-slate-950/40 border border-slate-900 rounded-xl cursor-pointer hover:border-slate-800/80 transition-all select-none">
+                                    <div class="flex items-center gap-2.5">
+                                        <input type="checkbox" id="calc-addon-express" onchange="updateCalculatorEstimate()" class="rounded accent-brand-accent">
+                                        <div>
+                                            <span class="text-xs font-medium text-slate-300 block">Express Delivery (2x Faster Turnaround)</span>
+                                            <span class="text-[10px] text-slate-500 block">High priority queue inside our active production schedule</span>
+                                        </div>
+                                    </div>
+                                    <span class="text-xs text-brand-accent font-semibold">+35% Cost</span>
+                                </label>
+
+                                <label class="flex items-center justify-between p-3 bg-slate-950/40 border border-slate-900 rounded-xl cursor-pointer hover:border-slate-800/80 transition-all select-none">
+                                    <div class="flex items-center gap-2.5">
+                                        <input type="checkbox" id="calc-addon-source" onchange="updateCalculatorEstimate()" class="rounded accent-brand-accent">
+                                        <div>
+                                            <span class="text-xs font-medium text-slate-300 block">Master Source Files (.INDD, .PRPROJ, .AI)</span>
+                                            <span class="text-[10px] text-slate-500 block">Obtain the full raw editable assets package</span>
+                                        </div>
+                                    </div>
+                                    <span class="text-xs text-brand-gold font-semibold">+15% Cost</span>
+                                </label>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Right Content: Output Ticket Card -->
+                <div class="lg:col-span-5">
+                    <div class="relative">
+                        <div class="absolute -inset-1 rounded-3xl bg-gradient-to-r from-brand-gold/20 to-brand-accent/30 blur-xl opacity-60"></div>
+                        
+                        <!-- Simulated Receipt ticket container -->
+                        <div class="relative bg-brand-panel border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
+                            <div class="text-center pb-4 border-b border-dashed border-slate-800">
+                                <span class="text-[10px] uppercase font-bold tracking-widest text-slate-500 block">Creative Budget Estimate</span>
+                                <h4 class="font-display text-lg font-bold text-white mt-1">CRAFTLANE STATEMENT</h4>
+                                <span class="text-[10px] font-mono text-slate-500 block mt-1" id="receipt-id">ID: PRO-832694</span>
+                            </div>
+
+                            <div class="space-y-3 text-xs">
+                                <div class="flex justify-between text-slate-400">
+                                    <span>Main Service:</span>
+                                    <span class="text-white font-semibold" id="receipt-service">Book Layout</span>
+                                </div>
+                                <div class="flex justify-between text-slate-400">
+                                    <span>Project Scale:</span>
+                                    <span class="text-white font-semibold" id="receipt-qty">120 Pages</span>
+                                </div>
+                                <div class="flex justify-between text-slate-400">
+                                    <span>AI Engine Status:</span>
+                                    <span class="text-brand-teal font-semibold font-mono">Maximum Optimization</span>
+                                </div>
+                                <div class="flex justify-between text-slate-400">
+                                    <span>Human Curator:</span>
+                                    <span class="text-brand-gold font-semibold">1 Dedicated Professional</span>
+                                </div>
+                                <div class="flex justify-between text-slate-400">
+                                    <span>Communication Hub:</span>
+                                    <span class="text-white font-semibold">Exclusive Slack/WA Channel</span>
+                                </div>
+                            </div>
+
+                            <div class="pt-6 border-t border-slate-800 space-y-2 text-center">
+                                <span class="text-[10px] uppercase font-bold tracking-widest text-slate-500 block">Estimated Timeline</span>
+                                <div class="text-2xl font-bold font-display text-white" id="receipt-timeline">4 - 6 Business Days</div>
+                                <span class="text-[10px] text-slate-500 block leading-relaxed">Realistically scheduled to preserve pristine curation quality.</span>
+                            </div>
+
+                            <!-- CTA Button inside receipt card -->
+                            <div class="pt-4">
+                                <button onclick="bookCalculatedEstimate()" class="w-full py-4 bg-gradient-to-r from-brand-accent to-brand-gold text-white font-bold rounded-2xl shadow-lg hover:shadow-brand-accent/20 transition-all duration-300 flex items-center justify-center gap-2">
+                                    <span>Discuss This Plan</span>
+                                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                                </button>
+                                <span class="text-[9px] text-slate-600 block text-center mt-3">Planning consultations are 100% free with no initial commitment required.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="relative z-10 py-24 border-t border-slate-900">
+        <div class="max-w-4xl mx-auto px-6">
+            
+            <div class="text-center space-y-4 mb-16">
+                <span class="text-xs font-bold tracking-widest text-brand-accent uppercase block">Frequently Asked Questions</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-white">Answers to Your Questions</h2>
+                <p class="text-slate-400 text-sm">Discover how our hybrid model works and how we safeguard your digital intellectual property.</p>
+            </div>
+
+            <!-- Accordion items -->
+            <div class="space-y-4">
+                
+                <!-- FAQ 1 -->
+                <div class="bg-brand-panel/40 border border-slate-800 rounded-2xl overflow-hidden transition-colors">
+                    <button onclick="toggleFaq(1)" class="w-full p-6 text-left flex justify-between items-center gap-4">
+                        <span class="font-display text-sm sm:text-base font-bold text-white">Will the use of AI tools make my creative assets look generic?</span>
+                        <span id="faq-icon-1" class="text-slate-400 transition-transform duration-300"><i class="fa-solid fa-chevron-down"></i></span>
+                    </button>
+                    <div id="faq-ans-1" class="hidden px-6 pb-6 text-xs sm:text-sm text-slate-400 leading-relaxed border-t border-slate-900 pt-4">
+                        Absolutely not. We employ private, specialized AI models only to solve base technical challenges—like aligning margins, parsing rough transcription drafts, correcting audio floor noise, or restoring raw pixels. Crucial aesthetic attributes (typography pairings, mood-based color palettes, emotional voice adjustments) are crafted entirely by veteran creative specialists.
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="bg-brand-panel/40 border border-slate-800 rounded-2xl overflow-hidden transition-colors">
+                    <button onclick="toggleFaq(2)" class="w-full p-6 text-left flex justify-between items-center gap-4">
+                        <span class="font-display text-sm sm:text-base font-bold text-white">Who owns the copyright of the final delivered projects?</span>
+                        <span id="faq-icon-2" class="text-slate-400 transition-transform duration-300"><i class="fa-solid fa-chevron-down"></i></span>
+                    </button>
+                    <div id="faq-ans-2" class="hidden px-6 pb-6 text-xs sm:text-sm text-slate-400 leading-relaxed border-t border-slate-900 pt-4">
+                        You do. Upon complete release of the project contract and fulfillment of the invoice, 100% of the worldwide intellectual property rights and raw source files belong strictly to you. We maintain strict non-disclosure protections to safeguard your drafts.
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="bg-brand-panel/40 border border-slate-800 rounded-2xl overflow-hidden transition-colors">
+                    <button onclick="toggleFaq(3)" class="w-full p-6 text-left flex justify-between items-center gap-4">
+                        <span class="font-display text-sm sm:text-base font-bold text-white">How does the revision process work?</span>
+                        <span id="faq-icon-3" class="text-slate-400 transition-transform duration-300"><i class="fa-solid fa-chevron-down"></i></span>
+                    </button>
+                    <div id="faq-ans-3" class="hidden px-6 pb-6 text-xs sm:text-sm text-slate-400 leading-relaxed border-t border-slate-900 pt-4">
+                        We value highly open communication. You will be matched with a Dedicated Strategist on a dynamic platform of your choice (WhatsApp, Telegram, or Slack). We issue scheduled drafts for feedback. Standard contracts incorporate 3 rounds of major edits, alongside reasonable micro-tweaks to guarantee your complete satisfaction.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Contact Modal Backdrop (Initially hidden) -->
+    <div id="contact-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300">
+        <!-- Modal window -->
+        <div class="relative w-full max-w-lg bg-brand-panel border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl overflow-hidden text-left transform scale-95 transition-all duration-300" id="modal-container">
+            
+            <div class="absolute -top-12 -left-12 w-32 h-32 rounded-full bg-brand-accent/20 blur-3xl"></div>
+            
+            <!-- Close Trigger -->
+            <button onclick="closeContactModal()" class="absolute top-6 right-6 w-8 h-8 rounded-full bg-slate-900 hover:bg-slate-800 text-slate-400 flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Form Screen Content -->
+            <div id="modal-form-screen" class="space-y-6 relative z-10">
+                <div>
+                    <span class="text-xs font-bold text-brand-gold uppercase tracking-wider block">Initiate Conversation</span>
+                    <h3 class="font-display text-2xl font-bold text-white mt-1">Consult with Our Team</h3>
+                    <p class="text-xs text-slate-400 mt-1">Provide your manuscript, target timeline, or vintage photos. We typically reply with a custom roadmap within 12 hours.</p>
+                </div>
+
+                <form id="project-form" onsubmit="handleFormSubmission(event)" class="space-y-4">
+                    <!-- Client Name Input -->
+                    <div>
+                        <label class="text-[10px] uppercase tracking-wider text-slate-400 block mb-1.5 font-semibold">Full Name / Brand Name</label>
+                        <input type="text" id="form-name" required placeholder="e.g. Eleanor Vance" class="w-full bg-slate-950/60 border border-slate-800 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent rounded-xl px-4 py-3 text-xs text-white outline-none transition-all">
+                    </div>
+
+                    <!-- Email & Phone Dual Inputs -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="text-[10px] uppercase tracking-wider text-slate-400 block mb-1.5 font-semibold">Email Address</label>
+                            <input type="email" id="form-email" required placeholder="eleanor@brand.com" class="w-full bg-slate-950/60 border border-slate-800 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent rounded-xl px-4 py-3 text-xs text-white outline-none transition-all">
+                        </div>
+                        <div>
+                            <label class="text-[10px] uppercase tracking-wider text-slate-400 block mb-1.5 font-semibold">Phone / WhatsApp</label>
+                            <input type="tel" id="form-phone" required placeholder="+1 (555) 019-2834" class="w-full bg-slate-950/60 border border-slate-800 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent rounded-xl px-4 py-3 text-xs text-white outline-none transition-all">
+                        </div>
+                    </div>
+
+                    <!-- Selected Category Placeholder -->
+                    <div>
+                        <label class="text-[10px] uppercase tracking-wider text-slate-400 block mb-1.5 font-semibold">Project Service Category</label>
+                        <select id="form-service" class="w-full bg-slate-950/60 border border-slate-800 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent rounded-xl px-4 py-3 text-xs text-white outline-none transition-all">
+                            <option value="book">Book Layout & Formatting</option>
+                            <option value="restoration">Photo Restoration & Colorization</option>
+                            <option value="video">Commercial Video Production</option>
+                            <option value="web">Interactive Web Development</option>
+                            <option value="ebook">Ebooks & Digital Publishing</option>
+                            <option value="audiobook">Audiobook Production</option>
+                        </select>
+                    </div>
+
+                    <!-- Message text -->
+                    <div>
+                        <label class="text-[10px] uppercase tracking-wider text-slate-400 block mb-1.5 font-semibold">Brief Project Outline</label>
+                        <textarea id="form-message" rows="3" required placeholder="Briefly describe your concept, specific file formats, and ideal delivery dates..." class="w-full bg-slate-950/60 border border-slate-800 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent rounded-xl px-4 py-3 text-xs text-white outline-none transition-all resize-none"></textarea>
+                    </div>
+
+                    <!-- Action buttons -->
+                    <div class="flex items-center gap-3 pt-2">
+                        <button type="button" onclick="closeContactModal()" class="w-1/3 py-3 bg-slate-900 hover:bg-slate-800 text-slate-400 font-semibold text-xs rounded-xl transition-all">Cancel</button>
+                        <button type="submit" class="w-2/3 py-3 bg-gradient-to-r from-brand-accent to-brand-gold text-white font-bold text-xs rounded-xl shadow-lg transition-all flex items-center justify-center gap-2">
+                            <span>Submit Project Outline</span>
+                            <i class="fa-solid fa-paper-plane text-[10px]"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Success Confirmation Screen (shown dynamically after form submission) -->
+            <div id="modal-success-screen" class="hidden text-center space-y-6 py-8 relative z-10">
+                <div class="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-3xl mx-auto shadow-lg shadow-emerald-500/10">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <div class="space-y-2">
+                    <h3 class="font-display text-xl font-bold text-white">Project Outline Received!</h3>
+                    <p class="text-xs text-slate-400 max-w-xs mx-auto">Thank you for trusting Craftlane Studio. Our curation team is already assessing your requirements. We will connect with you via WhatsApp/Email within 12 hours.</p>
+                </div>
+                <button onclick="closeContactModal()" class="px-6 py-2.5 bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold rounded-xl transition-colors">Back to Home</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark border-t border-slate-900 relative z-10 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-12 gap-12 mb-12">
+            
+            <!-- Footer brand info -->
+            <div class="md:col-span-4 space-y-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-accent to-brand-gold p-[2px]">
+                        <div class="w-full h-full bg-brand-dark rounded-[10px] flex items-center justify-center font-display text-transparent bg-clip-text bg-gradient-to-r from-brand-accent to-brand-gold text-lg font-extrabold">CS</div>
+                    </div>
+                    <span class="font-display tracking-wide text-xl font-extrabold text-white block">Craftlane Studio</span>
+                </div>
+                <p class="text-xs text-slate-500 leading-relaxed max-w-sm">
+                    A premium creative production agency specialized in human-led, AI-accelerated workflows. We scale raw assets into global-standard digital and print assets.
+                </p>
+                <div class="flex gap-4 pt-2">
+                    <a href="#" class="w-8 h-8 rounded-full bg-slate-900 hover:bg-brand-accent hover:text-white flex items-center justify-center text-slate-500 transition-all text-sm"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-8 h-8 rounded-full bg-slate-900 hover:bg-brand-accent hover:text-white flex items-center justify-center text-slate-500 transition-all text-sm"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#" class="w-8 h-8 rounded-full bg-slate-900 hover:bg-brand-accent hover:text-white flex items-center justify-center text-slate-500 transition-all text-sm"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#" class="w-8 h-8 rounded-full bg-slate-900 hover:bg-brand-accent hover:text-white flex items-center justify-center text-slate-500 transition-all text-sm"><i class="fa-brands fa-github"></i></a>
+                </div>
+            </div>
+
+            <!-- Footer navigation columns -->
+            <div class="md:col-span-3 space-y-4">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Services Spectrum</h4>
+                <ul class="text-xs text-slate-500 space-y-2.5">
+                    <li><a href="#services" class="hover:text-slate-300 transition-colors">Book Layout & Formatting</a></li>
+                    <li><a href="#services" class="hover:text-slate-300 transition-colors">Photo Restoration & Painting</a></li>
+                    <li><a href="#services" class="hover:text-slate-300 transition-colors">Commercial Video Production</a></li>
+                    <li><a href="#services" class="hover:text-slate-300 transition-colors">Interactive Web Development</a></li>
+                    <li><a href="#services" class="hover:text-slate-300 transition-colors">EPUB Digital Publishing</a></li>
+                    <li><a href="#services" class="hover:text-slate-300 transition-colors">ACX Audiobook Mastering</a></li>
+                </ul>
+            </div>
+
+            <div class="md:col-span-3 space-y-4">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Navigation</h4>
+                <ul class="text-xs text-slate-500 space-y-2.5">
+                    <li><a href="#about" class="hover:text-slate-300 transition-colors">About Us</a></li>
+                    <li><a href="#showcase" class="hover:text-slate-300 transition-colors">Interactive Gallery</a></li>
+                    <li><a href="#workflow" class="hover:text-slate-300 transition-colors">Hybrid Method</a></li>
+                    <li><a href="#calculator" class="hover:text-slate-300 transition-colors">Budget Planner</a></li>
+                    <li><a onclick="openContactModal()" class="cursor-pointer hover:text-slate-300 transition-colors">Request Callback</a></li>
+                </ul>
+            </div>
+
+            <!-- Small form subscription inside footer -->
+            <div class="md:col-span-2 space-y-4">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Studio Address</h4>
+                <p class="text-xs text-slate-500 leading-relaxed">Reach our production desk in Denpasar, Bali, or communicate directly with our global remote team online.</p>
+                <div class="text-xs text-brand-gold font-semibold">
+                    <span>hello@craftlanestudio.com</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Trademark bottom info -->
+        <div class="max-w-7xl mx-auto px-6 pt-8 border-t border-slate-900 flex flex-col sm:flex-row justify-between items-center gap-4 text-[10px] text-slate-600">
+            <span>&copy; 2026 Craftlane Studio. All Rights Reserved.</span>
+            <span>Design crafted with Human Taste and Intelligent Delivery.</span>
+        </div>
+    </footer>
+
+
+    <!-- JavaScript Code -->
+    <script>
+        // 1. Particle Ambient Background Animation using pure JS Canvas to enhance visual premium identity
+        const canvas = document.getElementById('ambient-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 1.5 + 0.5;
+                this.speedX = Math.random() * 0.2 - 0.1;
+                this.speedY = Math.random() * 0.2 - 0.1;
+                this.opacity = Math.random() * 0.5 + 0.1;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+            }
+            draw() {
+                ctx.fillStyle = `rgba(139, 92, 246, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const particleCount = Math.floor(window.innerWidth / 15);
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+        initParticles();
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+        window.onload = function() {
+            animate();
+        };
+
+        // 2. Interactive Before/After Restoration Image Slider Control logic
+        const sliderContainer = document.getElementById('slider-container');
+        const restoredLayer = document.getElementById('restored-layer');
+        const sliderBar = document.getElementById('slider-bar');
+
+        function moveSlider(clientX) {
+            const rect = sliderContainer.getBoundingClientRect();
+            let x = clientX - rect.left;
+            // Prevent going out of boundaries
+            if (x < 0) x = 0;
+            if (x > rect.width) x = rect.width;
+            
+            const pct = (x / rect.width) * 100;
+            restoredLayer.style.width = `${pct}%`;
+            sliderBar.style.left = `${pct}%`;
+        }
+
+        // Mouse Drag event listeners
+        let isDragging = false;
+        sliderContainer.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            moveSlider(e.clientX);
+        });
+        window.addEventListener('mouseup', () => isDragging = false);
+        window.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            moveSlider(e.clientX);
+        });
+
+        // Touch event listeners for seamless responsive support
+        sliderContainer.addEventListener('touchstart', (e) => {
+            isDragging = true;
+            moveSlider(e.touches[0].clientX);
+        });
+        window.addEventListener('touchend', () => isDragging = false);
+        window.addEventListener('touchmove', (e) => {
+            if (!isDragging) return;
+            moveSlider(e.touches[0].clientX);
+        });
+
+        // 3. Interactive Hero Output Simulator Logic
+        function setHeroMode(mode, targetPercent) {
+            const label = document.getElementById('completion-pct');
+            const progress = document.getElementById('hero-progress-bar');
+            
+            // Adjust local style elements representing layout
+            label.textContent = targetPercent;
+            progress.style.width = targetPercent;
+
+            // Change button highlighting in Hero dashboard simulator
+            const buttons = document.querySelectorAll('#hero-output-toggle button');
+            buttons.forEach(btn => {
+                btn.className = "px-2.5 py-1 text-[10px] rounded hover:bg-slate-800 text-slate-400 transition-all";
+            });
+
+            // Target event logic
+            event.target.className = "px-2.5 py-1 text-[10px] rounded bg-brand-accent text-white font-semibold transition-all";
+        }
+
+        // 4. Interactive Book Typographer Engine Layout switching simulator logic
+        function changeBookLayout(styleName) {
+            const previewHeading = document.getElementById('preview-heading');
+            const previewParagraph = document.getElementById('preview-paragraph');
+            const previewFrame = document.getElementById('book-page-preview');
+
+            // Reset classes
+            previewFrame.className = "p-8 rounded-2xl shadow-inner flex flex-col justify-between aspect-[4/3] border transition-all duration-300";
+            previewHeading.className = "text-xl font-bold transition-all duration-300";
+            previewParagraph.className = "text-xs leading-relaxed text-justify transition-all duration-300";
+
+            // Configure layout style variations matching brand values
+            if (styleName === 'classic') {
+                previewFrame.classList.add('bg-[#FAF9F5]', 'text-[#1C1917]', 'border-stone-300/60');
+                previewHeading.classList.add('font-serif', 'text-stone-900', 'mb-2');
+                previewParagraph.classList.add('font-serif', 'text-stone-700');
+                previewHeading.textContent = "Section One: The First Horizon";
+                previewParagraph.textContent = "Often, the deepest hurdle of any historic journey is not pinpointing the ultimate milestone, but rather organizing the structural willpower to embark on the initial mile. Synthesizing classical publishing methods with generative machine power guarantees timeless, refined results.";
+            } else if (styleName === 'modern') {
+                previewFrame.classList.add('bg-[#0B0F19]', 'text-slate-100', 'border-slate-800');
+                previewHeading.classList.add('font-display', 'text-brand-accent', 'mb-3', 'tracking-tight');
+                previewParagraph.classList.add('font-sans', 'text-slate-300', 'leading-loose');
+                previewHeading.textContent = "01 // HYBRID PATHWAYS";
+                previewParagraph.textContent = "In this fast-paced era, production accuracy is no longer divided strictly between human hands and computing devices. We orchestrate both concurrently to deliver reliable, highly customized architectures that boast gorgeous artistic value.";
+            } else if (styleName === 'editorial') {
+                previewFrame.classList.add('bg-[#F0EDF6]', 'text-indigo-950', 'border-purple-200');
+                previewHeading.classList.add('font-serif', 'italic', 'text-[#3B0764]', 'text-2xl', 'mb-1');
+                previewParagraph.classList.add('font-serif', 'text-purple-950', 'first-letter:text-4xl', 'first-letter:font-bold', 'first-letter:mr-2', 'first-letter:float-left');
+                previewHeading.textContent = "Aesthetics & Perception";
+                previewParagraph.textContent = "True art captivates your demographic via clean mathematical visual balance. We align each layout container sequentially, ensuring your digital publication matches the physical authority of classic, tangible craftsmanship.";
+            }
+
+            // Update button styles in typographer customizer panel
+            const buttons = ['classic', 'modern', 'editorial'];
+            buttons.forEach(btn => {
+                const targetBtn = document.getElementById(`btn-layout-${btn}`);
+                if (btn === styleName) {
+                    targetBtn.className = "px-3 py-1.5 text-xs rounded-lg bg-brand-accent text-white font-medium";
+                } else {
+                    targetBtn.className = "px-3 py-1.5 text-xs rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium";
+                }
+            });
+        }
+
+        // 5. Interactive Clickable Workflow Stage Timeline logic
+        function activateWorkflowStep(stepId) {
+            // Un-highlight all steps
+            for (let i = 1; i <= 4; i++) {
+                const card = document.getElementById(`step-${i}`);
+                const num = document.getElementById(`step-num-${i}`);
+                const details = document.getElementById(`step-details-${i}`);
+
+                card.className = "group cursor-pointer bg-slate-900/30 border border-slate-800/80 rounded-2xl p-5 hover:border-slate-700 transition-all duration-300 relative overflow-hidden";
+                if (num) {
+                    num.className = "w-8 h-8 rounded-lg bg-slate-800 text-slate-400 flex items-center justify-center font-bold text-sm shrink-0";
+                }
+                if (details) {
+                    details.classList.add('hidden');
+                }
+            }
+
+            // Highlight chosen active step
+            const activeCard = document.getElementById(`step-${stepId}`);
+            const activeNum = document.getElementById(`step-num-${stepId}`);
+            const activeDetails = document.getElementById(`step-details-${stepId}`);
+
+            activeCard.className = "group cursor-pointer bg-brand-panel/85 border border-brand-accent/40 rounded-2xl p-5 transition-all duration-300 relative overflow-hidden";
+            if (activeNum) {
+                activeNum.className = "w-8 h-8 rounded-lg bg-brand-accent text-white flex items-center justify-center font-bold text-sm shrink-0";
+            }
+            if (activeDetails) {
+                activeDetails.classList.remove('hidden');
+            }
+        }
+
+        // 6. Interactive Calculator Estimator Logic
+        let currentServiceType = 'book';
+        let baseCostPerUnit = 3; // USD
+
+        function selectEstimatorService(serviceCode, costValue) {
+            currentServiceType = serviceCode;
+            baseCostPerUnit = costValue;
+
+            // Highlight targeted Service Button
+            const services = ['book', 'video', 'web', 'restoration', 'ebook', 'audiobook'];
+            services.forEach(svc => {
+                const btn = document.getElementById(`calc-service-${svc}`);
+                if (svc === serviceCode) {
+                    btn.className = "px-3 py-2.5 rounded-xl border border-brand-accent bg-brand-accent/20 text-white font-medium text-xs text-center transition-all";
+                } else {
+                    btn.className = "px-3 py-2.5 rounded-xl border border-slate-800 bg-slate-900/50 hover:border-slate-700 text-slate-400 font-medium text-xs text-center transition-all";
+                }
+            });
+
+            // Adjust slider values & titles dynamically depending on selected service
+            const sliderLabel = document.getElementById('slider-quantity-label');
+            const qtySlider = document.getElementById('calc-qty-slider');
+            const minLabel = document.getElementById('calc-min-val');
+            const maxLabel = document.getElementById('calc-max-val');
+
+            if (serviceCode === 'book' || serviceCode === 'ebook') {
+                sliderLabel.textContent = "2. Page Count";
+                qtySlider.min = 10;
+                qtySlider.max = 500;
+                qtySlider.value = 120;
+                minLabel.textContent = "10 Pages";
+                maxLabel.textContent = "500 Pages";
+            } else if (serviceCode === 'video') {
+                sliderLabel.textContent = "2. Video Duration";
+                qtySlider.min = 15;
+                qtySlider.max = 300; // represented in seconds
+                qtySlider.value = 60;
+                minLabel.textContent = "15 Seconds";
+                maxLabel.textContent = "300 Seconds";
+            } else if (serviceCode === 'web') {
+                sliderLabel.textContent = "2. Page Count";
+                qtySlider.min = 1;
+                qtySlider.max = 15;
+                qtySlider.value = 5;
+                minLabel.textContent = "1 Page";
+                maxLabel.textContent = "15 Pages";
+            } else if (serviceCode === 'restoration') {
+                sliderLabel.textContent = "2. Photographic Items";
+                qtySlider.min = 1;
+                qtySlider.max = 50;
+                qtySlider.value = 5;
+                minLabel.textContent = "1 Photo";
+                maxLabel.textContent = "50 Photos";
+            } else if (serviceCode === 'audiobook') {
+                sliderLabel.textContent = "2. Recorded Audiobook Duration";
+                qtySlider.min = 1;
+                qtySlider.max = 12; // represented in hours
+                qtySlider.value = 3;
+                minLabel.textContent = "1 Hour";
+                maxLabel.textContent = "12 Hours";
+            }
+
+            updateCalculatorEstimate();
+        }
+
+        function updateCalculatorEstimate() {
+            const qtySlider = document.getElementById('calc-qty-slider');
+            const qtyValue = parseInt(qtySlider.value);
+            const qtyDisplay = document.getElementById('calc-qty-display');
+            
+            // Format labels text
+            let qtyUnitString = "Unit";
+            if (currentServiceType === 'book' || currentServiceType === 'ebook') qtyUnitString = "Pages";
+            else if (currentServiceType === 'video') qtyUnitString = "Seconds";
+            else if (currentServiceType === 'web') qtyUnitString = "Web Pages";
+            else if (currentServiceType === 'restoration') qtyUnitString = "Photos";
+            else if (currentServiceType === 'audiobook') qtyUnitString = "Hours";
+
+            qtyDisplay.textContent = `${qtyValue} ${qtyUnitString}`;
+
+            // Calculate estimated timeline & budget factors
+            let minDays = 3;
+            let maxDays = 5;
+
+            if (currentServiceType === 'book' || currentServiceType === 'ebook') {
+                minDays = Math.ceil(qtyValue * 0.04) + 1;
+                maxDays = minDays + 3;
+            } else if (currentServiceType === 'video') {
+                minDays = Math.ceil(qtyValue * 0.06) + 3;
+                maxDays = minDays + 4;
+            } else if (currentServiceType === 'web') {
+                minDays = Math.ceil(qtyValue * 1.5) + 3;
+                maxDays = minDays + 5;
+            } else if (currentServiceType === 'restoration') {
+                minDays = Math.ceil(qtyValue * 0.8) + 1;
+                maxDays = minDays + 3;
+            } else if (currentServiceType === 'audiobook') {
+                minDays = Math.ceil(qtyValue * 2) + 4;
+                maxDays = minDays + 5;
+            }
+
+            // Assess addon checkboxes
+            const isExpress = document.getElementById('calc-addon-express').checked;
+            if (isExpress) {
+                minDays = Math.max(1, Math.ceil(minDays / 2));
+                maxDays = Math.max(2, Math.ceil(maxDays / 2));
+            }
+
+            // Format dynamic receipt labels
+            const receiptService = document.getElementById('receipt-service');
+            const receiptQty = document.getElementById('receipt-qty');
+            const receiptTimeline = document.getElementById('receipt-timeline');
+
+            const friendlyNames = {
+                book: "Book Layout",
+                video: "Commercial Video",
+                web: "Interactive Website",
+                restoration: "Photo Restoration",
+                ebook: "Digital EPUB",
+                audiobook: "Premium Audiobook"
+            };
+
+            receiptService.textContent = friendlyNames[currentServiceType] || "Custom Project";
+            receiptQty.textContent = `${qtyValue} ${qtyUnitString}`;
+            receiptTimeline.textContent = `${minDays} - ${maxDays} Business Days`;
+        }
+
+        // Initialize state fields
+        updateCalculatorEstimate();
+
+        // Simulate Booking from ticket calculator
+        function bookCalculatedEstimate() {
+            // Preset values to Form before showing Modal
+            const formService = document.getElementById('form-service');
+            formService.value = currentServiceType;
+
+            const friendlyNames = {
+                book: "Book Layout",
+                video: "Commercial Video",
+                web: "Interactive Website",
+                restoration: "Photo Restoration",
+                ebook: "Digital EPUB",
+                audiobook: "Premium Audiobook"
+            };
+
+            const qtySlider = document.getElementById('calc-qty-slider');
+            const isExpress = document.getElementById('calc-addon-express').checked;
+
+            const messageBox = document.getElementById('form-message');
+            messageBox.value = `Hello Craftlane Studio, I would like to schedule a consultation regarding our proposed ${friendlyNames[currentServiceType]} containing ${qtySlider.value} planned deliverables.${isExpress ? " We would like to flag this as an Express priority." : ""}`;
+
+            openContactModal();
+        }
+
+        // 7. Interactive Consultative Contact Modal Mechanism (Replaces alert systems)
+        const contactModal = document.getElementById('contact-modal');
+        const modalContainer = document.getElementById('modal-container');
+        const modalFormScreen = document.getElementById('modal-form-screen');
+        const modalSuccessScreen = document.getElementById('modal-success-screen');
+
+        function openContactModal() {
+            // Display modal backdrop
+            contactModal.classList.remove('opacity-0', 'pointer-events-none');
+            // Scale up content smoothly
+            setTimeout(() => {
+                modalContainer.classList.remove('scale-95');
+                modalContainer.classList.add('scale-100');
+            }, 50);
+
+            // Default form to edit state
+            modalFormScreen.classList.remove('hidden');
+            modalSuccessScreen.classList.add('hidden');
+        }
+
+        function closeContactModal() {
+            modalContainer.classList.remove('scale-100');
+            modalContainer.classList.add('scale-95');
+            setTimeout(() => {
+                contactModal.classList.add('opacity-0', 'pointer-events-none');
+            }, 150);
+        }
+
+        function handleFormSubmission(event) {
+            event.preventDefault(); // Stop standard redirect page reload
+            
+            // Collect Form inputs
+            const name = document.getElementById('form-name').value;
+            const email = document.getElementById('form-email').value;
+            const phone = document.getElementById('form-phone').value;
+            const service = document.getElementById('form-service').value;
+            const msg = document.getElementById('form-message').value;
+
+            // Simple validation simulation
+            if (!name || !email || !phone || !msg) return;
+
+            // Transition from form input screen to beautiful custom success card modal screen
+            modalFormScreen.classList.add('hidden');
+            modalSuccessScreen.classList.remove('hidden');
+
+            // Reset standard form inputs after submit logic
+            document.getElementById('project-form').reset();
+        }
+
+        // 8. Dynamic FAQ Collapsible Accordion control logic
+        function toggleFaq(index) {
+            const ans = document.getElementById(`faq-ans-${index}`);
+            const icon = document.getElementById(`faq-icon-${index}`);
+
+            if (ans.classList.contains('hidden')) {
+                ans.classList.remove('hidden');
+                icon.className = "text-brand-accent rotate-180 transition-transform duration-300";
+            } else {
+                ans.classList.add('hidden');
+                icon.className = "text-slate-400 transition-transform duration-300";
+            }
+        }
+    </script>
+</body>
+</html>
